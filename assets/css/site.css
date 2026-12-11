@@ -246,7 +246,10 @@ body.menu .drawer{opacity:1;visibility:visible;transform:none}
   overflow:hidden;padding-top:var(--head-h);padding-bottom:clamp(2.5rem,6vh,4.5rem);
   background:var(--ink)}
 .hero__media{position:absolute;inset:0;z-index:0}
-.hero__media img{width:100%;height:100%;object-fit:cover;opacity:0;
+/* the frames must sit on top of each other: in normal flow they stack
+   vertically and the slider fades to one that is a screen below, which
+   leaves the hero showing its own dark background */
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
   transition:opacity 1.3s var(--ease),transform 9s linear;transform:scale(1.03)}
 .hero__media img.on{opacity:1;transform:scale(1.1)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;
