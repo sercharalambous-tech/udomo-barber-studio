@@ -464,8 +464,10 @@
       "@type": "HairSalon",
       name: "UDOMO Barber Studio & Barber Academy",
       description: t("m.home.d"),
-      image: location.origin + "/assets/img/venue/venue-2.jpg",
-      logo: location.origin + "/assets/img/logo.jpg",
+      /* resolved against the current page, so the site is still correct
+         when it is served from a sub-folder (GitHub Pages, a staging path) */
+      image: new URL("assets/img/venue/venue-2.jpg", location.href).href,
+      logo: new URL("assets/img/logo.svg", location.href).href,
       telephone: b.phone,
       email: b.email,
       priceRange: "€€",
