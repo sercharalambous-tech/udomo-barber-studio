@@ -287,5 +287,9 @@ window.UDOMO_I18N.ro = {
 "visit.t1":"Găsește",
 "visit.t2":"scaunul",
 "band.eyebrow":"Când ești gata"
+,
+
+/* a11y */
+"c.skip":"Sari la conținut"
 
 };

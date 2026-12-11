@@ -287,5 +287,9 @@ window.UDOMO_I18N.en = {
 "visit.t1":"Find the",
 "visit.t2":"chair",
 "band.eyebrow":"Ready when you are"
+,
+
+/* a11y */
+"c.skip":"Skip to content"
 
 };

@@ -551,3 +551,29 @@ textarea{resize:vertical;min-height:120px}
 .hero__media img{filter:brightness(1.12) contrast(1.02)}
 .hero::after{background:
   linear-gradient(180deg,rgba(14,12,10,.52) 0%,rgba(14,12,10,.12) 30%,rgba(14,12,10,.28) 52%,rgba(14,12,10,.86) 100%)}
+
+/* ---------- 27. UX details ---------- */
+/* keyboard users land on a skip link before the whole nav */
+.skip{position:absolute;left:1rem;top:-4rem;z-index:1000;padding:.7rem 1.1rem;
+  border-radius:var(--pill);background:var(--ink);color:var(--paper-2);
+  font-size:.82rem;font-weight:600;transition:top .2s var(--ease)}
+.skip:focus{top:1rem}
+
+/* phone in the header — the thing most guests reach for first */
+.hdr__tel{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;
+  border-radius:var(--pill);font-size:.8rem;font-weight:600;color:var(--ink-2);
+  border:1px solid transparent;transition:background .25s var(--ease),color .25s var(--ease)}
+.hdr__tel:hover{background:var(--ochre-wash);color:var(--ochre)}
+.hdr.on-dark:not(.stuck) .hdr__tel{color:rgba(247,242,231,.9)}
+.hdr.on-dark:not(.stuck) .hdr__tel:hover{background:rgba(247,242,231,.12);color:#fff}
+
+/* anchored sections must clear the fixed header */
+[id]{scroll-margin-top:calc(var(--head-h) + 16px)}
+
+/* comfortable tap targets on touch devices */
+@media (hover:none){
+  .nav a,.ftr__l a,.link{min-height:44px;display:inline-flex;align-items:center}
+  .btn{min-height:46px}
+}
+@media (max-width:1180px){.hdr__tel span{display:none}.hdr__tel{padding:.5rem}}
+@media (max-width:900px){.hdr__tel{display:none}}

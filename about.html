@@ -29,27 +29,34 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="ab">
+<a class="skip" href="#main" data-i18n="c.skip">Skip to content</a>
+
 <!-- ======================= HEADER ======================= -->
 <header class="hdr">
   <div class="hdr__in">
     <a class="brand" href="index.html" aria-label="UDOMO home">
-      <img src="assets/img/logo.svg" alt="UDOMO" width="36" height="36">
+      <img src="assets/img/logo.svg" alt="" width="36" height="36">
       <span class="brand__t">
         <span class="brand__n">UDOMO</span>
-        <span class="brand__s">Barber Studio · Est 2020</span>
+        <span class="brand__s">Barber Studio · Paphos</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="Main">
       <a data-nav="svcs" href="services.html" data-i18n="nav.services">Services</a>
-      <a data-nav="team" href="team.html" data-i18n="nav.team">The Team</a>
       <a data-nav="gal"  href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <a data-nav="team" href="team.html" data-i18n="nav.team">The Team</a>
       <a data-nav="acad" href="academy.html" data-i18n="nav.academy">Academy</a>
       <a data-nav="ab"   href="about.html" data-i18n="nav.about">Our Story</a>
       <a data-nav="ct"   href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <div class="hdr__r">
+      <!-- the number a guest is most likely to want, one tap away -->
+      <a class="hdr__tel" data-href="tel" href="#" aria-label="Call the studio">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg>
+        <span data-biz="phone">+357 96 615 036</span>
+      </a>
       <div class="lang" data-lang-root>
         <button class="lang__b" aria-haspopup="listbox" aria-label="Change language"></button>
         <div class="lang__m" role="listbox"></div>
@@ -66,20 +73,23 @@
   <nav>
     <a href="index.html" data-i18n="nav.home">Home</a>
     <a href="services.html" data-i18n="nav.services">Services</a>
-    <a href="team.html" data-i18n="nav.team">The Team</a>
     <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    <a href="team.html" data-i18n="nav.team">The Team</a>
     <a href="academy.html" data-i18n="nav.academy">Academy</a>
     <a href="about.html" data-i18n="nav.about">Our Story</a>
     <a href="contact.html" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="drawer__f">
+    <span class="pip" data-status style="align-self:flex-start"><i></i><span data-status-text>Open</span></span>
     <a class="d4" data-href="tel" href="#"><span data-biz="phone">+357 96 615 036</span></a>
-    <p class="small" data-i18n="f.hoursShort">Tue–Sat · 08:30–19:00</p>
+    <p class="small">Hellados Avenue 75, Shop 2 · Paphos</p>
     <a class="btn btn--ochre btn--block" data-href="book" target="_blank" rel="noopener"
        href="https://www.fresha.com/en-GB/a/udomo-barber-and-nail-studio-paphos-hellados-avenue-75-w3e7o1rv/booking"
        data-i18n="nav.book">Book now</a>
   </div>
 </div>
+
+<main id="main">
 <section class="phero">
   <div class="wrap">
     <nav class="crumb"><a href="index.html" data-i18n="nav.home">Home</a><span>/</span><span data-i18n="nav.about">Our Story</span></nav>
@@ -131,33 +141,11 @@
       <div class="card"><span class="chip"><b style="font-family:var(--serif);font-size:.85rem">04</b></span>
         <h3 class="d4" data-i18n="ab.v4t">—</h3><p class="small" style="margin-top:.5rem" data-i18n="ab.v4d">—</p></div>
     </div>
-
-    <div class="grid g4" data-rs style="margin-top:clamp(1.5rem,3vw,2.5rem)">
-      <div class="card card--plain"><div class="stat"><span class="stat__n" data-i18n="ab.t1y">2020</span>
-        <span class="d4" style="font-size:1rem;margin-top:.3rem" data-i18n="ab.t1t">—</span>
-        <span class="stat__l" data-i18n="ab.t1d">—</span></div></div>
-      <div class="card card--plain"><div class="stat"><span class="stat__n" data-i18n="ab.t2y">2022</span>
-        <span class="d4" style="font-size:1rem;margin-top:.3rem" data-i18n="ab.t2t">—</span>
-        <span class="stat__l" data-i18n="ab.t2d">—</span></div></div>
-      <div class="card card--plain"><div class="stat"><span class="stat__n" data-i18n="ab.t3y">2025</span>
-        <span class="d4" style="font-size:1rem;margin-top:.3rem" data-i18n="ab.t3t">—</span>
-        <span class="stat__l" data-i18n="ab.t3d">—</span></div></div>
-      <div class="card card--plain"><div class="stat"><span class="stat__n" data-i18n="ab.t4y">2026</span>
-        <span class="d4" style="font-size:1rem;margin-top:.3rem" data-i18n="ab.t4t">—</span>
-        <span class="stat__l" data-i18n="ab.t4d">—</span></div></div>
-    </div>
   </div>
 </section>
 
-<section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="head head--center"><div>
-      <span class="eyebrow" data-i18n="team.eyebrow">The chairs</span>
-      <h2 class="d2" data-i18n="team.title2">One standard.</h2>
-    </div></div>
-    <div class="grid g3" data-team></div>
-  </div>
-</section>
+</main>
+
 <!-- ======================= FOOTER ======================= -->
 <footer class="ftr">
   <div class="wrap">
@@ -195,7 +183,7 @@
           <a href="services.html" data-i18n="svc.combo.n">Haircut &amp; beard</a>
           <a href="services.html" data-i18n="svc.beard.n">Beard trimming</a>
           <a href="services.html" data-i18n="svc.boys.n">Boys' cut</a>
-          <a href="booking.html" data-i18n="nav.book">Book now</a>
+          <a data-href="book" target="_blank" rel="noopener" href="https://www.fresha.com/en-GB/a/udomo-barber-and-nail-studio-paphos-hellados-avenue-75-w3e7o1rv/booking" data-i18n="nav.book">Book now</a>
         </div>
       </div>
 

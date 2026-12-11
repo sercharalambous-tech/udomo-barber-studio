@@ -287,5 +287,9 @@ window.UDOMO_I18N.es = {
 "visit.t1":"Encuentra el",
 "visit.t2":"sillón",
 "band.eyebrow":"Cuando tú quieras"
+,
+
+/* a11y */
+"c.skip":"Ir al contenido"
 
 };

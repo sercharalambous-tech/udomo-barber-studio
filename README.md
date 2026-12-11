@@ -27,7 +27,6 @@ team.html           Η ομάδα
 gallery.html        Γκαλερί με φίλτρα + lightbox
 academy.html        Barber Academy + ενοικίαση καρέκλας
 about.html          Η ιστορία
-booking.html        Online ραντεβού (4 βήματα)
 contact.html        Επικοινωνία, χάρτης, FAQ
 404.html
 
@@ -120,7 +119,7 @@ curl.exe -sSI https://www.fresha.com/a/udomo-barber-and-nail-studio-paphos-hella
 
 Αν αλλάξει ποτέ η καταχώριση στο Fresha, αλλάζεις **μία γραμμή**: `fresha.slug` στο [`data.js`](assets/js/data.js).
 
-Η σελίδα [`booking.html`](booking.html) μένει ως πύλη: τιμοκατάλογος, κουρείς, ωράριο, τηλέφωνο — ώστε ο πελάτης να αποφασίσει εδώ και να φτάσει στο Fresha έτοιμος.
+Δεν υπάρχει πια σελίδα κρατήσεων στο site: κάθε κουμπί πάει κατευθείαν στο Fresha. Μια ενδιάμεση σελίδα που εξηγεί το Fresha ήταν απλώς μια παράκαμψη που επαναλάμβανε τιμοκατάλογο, ωράριο και στοιχεία επικοινωνίας.
 
 Η φόρμα επικοινωνίας παραμένει και δέχεται προαιρετικό backend: `window.UDOMO_CONTACT_ENDPOINT`.
 

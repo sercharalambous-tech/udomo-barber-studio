@@ -297,7 +297,7 @@ curl -sSI https://www.fresha.com/a/<slug> | grep -i content-security-policy
 
 - Fresha mints its own `cartId` server-side and exposes no stable per-service IDs, so a specific service **cannot** be preselected. Do not fake it — send the guest to the service step and let them pick.
 - Every CTA carries a **real Fresha URL in `href`** as well as `data-href`, so the site still works with JavaScript off; `renderFresha()` only swaps in the right locale.
-- `booking.html` stays as a gateway page: the full price list and the barbers, so a guest decides here and arrives at Fresha knowing what they want — then phone, WhatsApp, hours and address for anyone who would rather talk to a person.
+- There is no booking page on the site. Every CTA opens Fresha directly; an interstitial that explains Fresha is a detour, and it duplicated the menu, the hours and the contact details.
 
 **Rules that still apply**
 
@@ -312,14 +312,32 @@ curl -sSI https://www.fresha.com/a/<slug> | grep -i content-security-policy
 | File | Contains |
 |---|---|
 | `index.html` | Hero · ribbon · menu · why · reviews · visit · close — seven sections, no more |
-| `services.html` | Full price list by category · what's included · price FAQ |
-| `team.html` | Three barber cards · the master · reviews · chair-rental invitation |
+| `services.html` | The full menu as a bento grid, the "from" note, one CTA. Nothing else |
+| `team.html` | Three barber cards and the chair-rental invitation |
 | `gallery.html` | Filterable masonry · lightbox · Instagram CTA |
 | `academy.html` | How it works · three courses · chair rental with the studio's own six bullets |
-| `about.html` | Five-paragraph story · motto · four values · 2020→2026 timeline · team |
-| `booking.html` | Fresha hand-off · full price list · barbers · phone and hours |
-| `contact.html` | Details · hours with live status · form · map · eight-question FAQ |
+| `about.html` | The story, two photographs, the motto, four values |
+| `contact.html` | Details, hours, the only map, the form, the only FAQ |
 | `404.html` | Oversized gold numeral, two ways back |
+
+### One block, one home
+
+Every repeated block was cut back to a single page, because a visitor who meets
+the same price list three times stops reading it:
+
+| Block | Lives on |
+|---|---|
+| Price list | `services.html` (four most-booked on the homepage) |
+| Reviews | the homepage |
+| Team | `team.html` |
+| Opening hours | the homepage and `contact.html` |
+| FAQ | `contact.html` |
+| Map | `contact.html` only — an iframe is the slowest thing on a page |
+| Ribbon | the homepage |
+
+`booking.html` was deleted outright. Once every CTA goes straight to Fresha, a
+page that explains Fresha is a detour that also repeated the menu, the hours and
+the contact details.
 
 Shared chrome lives in `_parts/` and `build.sh` regenerates every page, so the nav is edited once. The built pages are plain standalone HTML — the build step is a convenience, never a deployment requirement.
 
