@@ -268,5 +268,24 @@ window.UDOMO_I18N.es = {
 "bk.on.why":"¿Por qué no un formulario aquí? Porque un formulario no ve la agenda. Fresha sí — así nunca te presentas a un sillón que ya estaba ocupado.",
 "m.bk.t2":"Reserva barbero en Pafos — UDOMO",
 "bk.on.alt":"¿Prefieres hablar con alguien?"
+,
+
+/* v3 redesign */
+"hero.eyebrow":"Desde 2020",
+"hero.line2":"es un corte",
+"hero.sub2":"Un barber studio en la avenida Hellados, en Pafos, donde un buen corte sigue llevando treinta minutos y nadie se va hasta que la línea está bien.",
+"svcs.t1":"Lo que pasa",
+"svcs.t2":"en el sillón",
+"svcs.lead2":"Precios en euros, directos de nuestra agenda en vivo. Toca cualquier servicio para reservar tu sillón en Fresha — se tarda un minuto.",
+"svcs.all":"Ver todos los servicios",
+"why.t1":"Una barbería construida sobre",
+"why.t2":"la línea, no el logo",
+"why.lead2":"Tres barberos, una sala, cinco años en la misma avenida. El resto lo hizo el boca a boca.",
+"why.s2l":"Reseñas, ninguna por debajo de cinco",
+"rev.t1":"141 reseñas.",
+"rev.t2":"Ninguna por debajo de cinco.",
+"visit.t1":"Encuentra el",
+"visit.t2":"sillón",
+"band.eyebrow":"Cuando tú quieras"
 
 };

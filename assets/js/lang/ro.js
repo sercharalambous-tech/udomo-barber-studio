@@ -268,5 +268,24 @@ window.UDOMO_I18N.ro = {
 "bk.on.why":"De ce nu un formular aici? Pentru că un formular nu vede agenda. Fresha o vede — așa că nu ajungi niciodată la un scaun deja ocupat.",
 "m.bk.t2":"Rezervă un frizer în Paphos — UDOMO",
 "bk.on.alt":"Preferi să vorbești cu cineva?"
+,
+
+/* v3 redesign */
+"hero.eyebrow":"Din 2020",
+"hero.line2":"înseamnă un tuns",
+"hero.sub2":"Un barber studio pe Hellados Avenue, în Paphos, unde un tuns ca lumea încă durează treizeci de minute și nimeni nu pleacă până nu iese linia perfectă.",
+"svcs.t1":"Ce se întâmplă",
+"svcs.t2":"pe scaun",
+"svcs.lead2":"Prețuri în euro, direct din agenda noastră live. Apasă pe orice serviciu ca să-ți rezervi scaunul pe Fresha — durează cam un minut.",
+"svcs.all":"Vezi toate serviciile",
+"why.t1":"Un studio construit pe",
+"why.t2":"linie, nu pe logo",
+"why.lead2":"Trei frizeri, o singură încăpere, cinci ani pe aceeași stradă. Restul l-a făcut vorba din gură în gură.",
+"why.s2l":"Recenzii, niciuna sub cinci",
+"rev.t1":"141 de recenzii.",
+"rev.t2":"Niciuna sub cinci.",
+"visit.t1":"Găsește",
+"visit.t2":"scaunul",
+"band.eyebrow":"Când ești gata"
 
 };

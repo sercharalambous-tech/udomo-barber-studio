@@ -268,5 +268,24 @@ window.UDOMO_I18N.en = {
 "bk.on.why":"Why not a form on this page? Because a form cannot see the diary. Fresha can — so you never turn up to a chair that was already taken.",
 "m.bk.t2":"Book a barber in Paphos — UDOMO",
 "bk.on.alt":"Prefer to talk to someone?"
+,
+
+/* v3 redesign */
+"hero.eyebrow":"Since 2020",
+"hero.line2":"is a haircut",
+"hero.sub2":"A barber studio on Hellados Avenue, Paphos, where a proper haircut still takes thirty minutes and nobody leaves until the line is right.",
+"svcs.t1":"What happens",
+"svcs.t2":"in the chair",
+"svcs.lead2":"Prices in euro, straight off our live booking page. Tap any service to reserve your chair on Fresha — it takes about a minute.",
+"svcs.all":"See every service",
+"why.t1":"A studio built on",
+"why.t2":"the line, not the logo",
+"why.lead2":"Three barbers, one room, five years on the same avenue. Word of mouth did the rest.",
+"why.s2l":"Reviews, none below five",
+"rev.t1":"141 reviews.",
+"rev.t2":"Not one below five.",
+"visit.t1":"Find the",
+"visit.t2":"chair",
+"band.eyebrow":"Ready when you are"
 
 };

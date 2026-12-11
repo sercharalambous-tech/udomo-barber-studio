@@ -268,5 +268,24 @@ window.UDOMO_I18N.de = {
 "bk.on.why":"Warum kein Formular auf dieser Seite? Weil ein Formular das Terminbuch nicht sieht. Fresha schon — so stehst du nie vor einem Stuhl, der längst vergeben war.",
 "m.bk.t2":"Barber in Paphos buchen — UDOMO",
 "bk.on.alt":"Lieber persönlich sprechen?"
+,
+
+/* v3 redesign */
+"hero.eyebrow":"Seit 2020",
+"hero.line2":"ist ein Haarschnitt",
+"hero.sub2":"Ein Barber Studio an der Hellados Avenue in Paphos, wo ein ordentlicher Haarschnitt noch dreißig Minuten dauert und niemand geht, bevor die Linie sitzt.",
+"svcs.t1":"Was im Stuhl",
+"svcs.t2":"passiert",
+"svcs.lead2":"Preise in Euro, direkt aus unserem Terminbuch. Tipp auf eine Leistung und sichere dir deinen Stuhl auf Fresha — dauert etwa eine Minute.",
+"svcs.all":"Alle Leistungen ansehen",
+"why.t1":"Ein Studio, gebaut auf",
+"why.t2":"der Linie, nicht dem Logo",
+"why.lead2":"Drei Barber, ein Raum, fünf Jahre an derselben Avenue. Den Rest hat Mundpropaganda erledigt.",
+"why.s2l":"Bewertungen, keine unter fünf",
+"rev.t1":"141 Bewertungen.",
+"rev.t2":"Keine unter fünf.",
+"visit.t1":"Finde den",
+"visit.t2":"Stuhl",
+"band.eyebrow":"Wann immer du willst"
 
 };

@@ -1,6 +1,6 @@
 # UDOMO Barber Studio — website
 
-Στατικό site σε 7 γλώσσες με online ραντεβού, για το **UDOMO Barber Studio & Barber Academy**, Λεωφόρος Ελλάδος 75, Κατάστημα 2, Πάφος.
+Στατικό site σε 7 γλώσσες, για το **UDOMO Barber Studio & Barber Academy**, Λεωφόρος Ελλάδος 75, Κατάστημα 2, Πάφος.
 
 Χωρίς framework, χωρίς build, χωρίς npm. Ανεβάζεις τον φάκελο κάπου και δουλεύει.
 
@@ -32,10 +32,9 @@ contact.html        Επικοινωνία, χάρτης, FAQ
 404.html
 
 assets/
-  css/style.css     Όλο το design system
+  css/site.css      Όλο το design system (κρεμ · μελάνι · ώχρα)
   js/data.js        ← ΟΛΑ ΤΑ ΣΤΟΙΧΕΙΑ ΤΗΣ ΕΠΙΧΕΙΡΗΣΗΣ
-  js/main.js        i18n, animations, components
-  js/booking.js     Ο οδηγός ραντεβού
+  js/main.js        i18n, Fresha, components, κίνηση
   js/contact.js     Φόρμα επικοινωνίας
   js/lang/*.js      en · el · ru · de · ro · it · es  (378 κλειδιά η καθεμία)
   img/              Λογότυπο, φωτογραφίες χώρου, φωτογραφίες δουλειάς

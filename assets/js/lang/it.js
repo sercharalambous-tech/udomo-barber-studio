@@ -268,5 +268,24 @@ window.UDOMO_I18N.it = {
 "bk.on.why":"Perché non un modulo qui? Perché un modulo non vede l'agenda. Fresha sì — così non arrivi mai su una poltrona già occupata.",
 "m.bk.t2":"Prenota un barbiere a Paphos — UDOMO",
 "bk.on.alt":"Preferisci parlare con qualcuno?"
+,
+
+/* v3 redesign */
+"hero.eyebrow":"Dal 2020",
+"hero.line2":"è un taglio",
+"hero.sub2":"Un barber studio su Hellados Avenue, a Paphos, dove un taglio fatto bene richiede ancora trenta minuti e nessuno esce finché la linea non è giusta.",
+"svcs.t1":"Cosa succede",
+"svcs.t2":"sulla poltrona",
+"svcs.lead2":"Prezzi in euro, presi dalla nostra agenda dal vivo. Tocca un servizio per prenotare la poltrona su Fresha — ci vuole circa un minuto.",
+"svcs.all":"Vedi tutti i servizi",
+"why.t1":"Uno studio costruito",
+"why.t2":"sulla linea, non sul logo",
+"why.lead2":"Tre barbieri, una sala, cinque anni sulla stessa via. Il resto lo ha fatto il passaparola.",
+"why.s2l":"Recensioni, nessuna sotto il cinque",
+"rev.t1":"141 recensioni.",
+"rev.t2":"Nessuna sotto il cinque.",
+"visit.t1":"Trova la",
+"visit.t2":"poltrona",
+"band.eyebrow":"Quando vuoi tu"
 
 };

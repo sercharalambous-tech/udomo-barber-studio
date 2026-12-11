@@ -148,101 +148,97 @@ Worked examples, for calibration:
 
 ## 4. DESIGN SYSTEM
 
+> **v3, after two rejected attempts.** v1 was black everywhere. v2 added an ivory
+> ground but kept a metallic gold gradient, and the verdict was blunt: it looked
+> cheap. The lesson is written down here so nobody repeats it.
+
+### The two things that made it look cheap
+
+1. **A metallic gradient used as a colour.** A gold gradient on type and buttons
+   reads as a template, not as craft. The accent must be **one flat ochre**, and
+   never a gradient on text.
+2. **Near-black as the page ground.** Dark is dramatic for one section and
+   oppressive for ten. Paper is the ground; dark is a guest.
+
 ### Colour
 
 ```
---ink-900:#050507   --ink-850:#08080B   --ink-800:#0C0C11
---ink-700:#121218   --ink-600:#1A1A21   --ink-500:#24242D
---bone-100:#FBFAF7  --bone-200:#F2EFE8  --bone-300:#DFDBD2
---mist-400:#A8A59D  --mist-500:#7D7A73
---gold-100:#F8EAC0  --gold-200:#EFD596  --gold-300:#D9B86B
---gold-400:#C29A45  --gold-500:#9A7629
-
---gold-grad: linear-gradient(118deg,#F8EAC0 0%,#D9B86B 38%,#A97E29 62%,#EFD596 100%);
-
-/* the ivory ground — half the page lives here */
---bone:#EFEAE1      --bone-soft:#F6F3EC  --sand:#DED5C5
---ink-lt:#14110D    --ink-lt-2:#5A5447   --ink-lt-3:#8A8273
---gold-deep:#8A6420                      /* gold that survives a light ground */
---gold-grad-dark: linear-gradient(118deg,#B8902F,#8A6420 44%,#C9A24A 78%,#8A6420);
+--paper:#F7F2E7   --paper-2:#FCF9F2  --paper-3:#FFFFFF
+--sand:#EEE4D1    --sand-2:#E2D5BC
+--ink:#1B1815     --ink-2:#423C34    --ink-3:#6E6659   --ink-4:#9C9284
+--ochre:#B07D22   --ochre-lt:#D2A03A --ochre-pale:#F2E5C8
 ```
 
-Gold is a **metal, not a colour** — always the gradient, never a flat fill, so it reads like the engraved logo. Use it for one thing at a time: a price, a rule, a single word of a headline. A page with gold everywhere looks cheap, which is the opposite of the brief.
+Ink is a warm espresso, never `#000`. Ochre appears on about a dozen elements per
+page: the eyebrow, one italic phrase per headline, prices, the chip icons, the
+primary button, the today row in the hours table. That is the entire budget.
 
-### The single most important rule: do not build a wall of black
+### Shape and depth
 
-A page that is black from top to bottom does not read as luxury. It reads as a template. What makes expensive work feel expensive is **contrast between worlds** — a cinematic black act, then a warm ivory editorial one, then black again.
+Corners are generous — 16px on cards, 24px on large ones, 32px on the CTA block;
+buttons are full pills. Shadows are nearly invisible: a 1px hairline plus a wide,
+very soft drop. The sharp 2px corners and heavy borders of v1 read as stiff.
 
-So the page alternates grounds. On the homepage: black hero → ivory story → black cinema → ivory price list → black gallery rail → ivory team → black reviews → ivory academy → black close. The `.lite` class carries the ivory ground, a multiply-blended paper grain, and a full set of token overrides so every component — buttons, rules, prices, cards, accordions, maps — re-themes itself without a single bespoke style.
+### The signature move
 
-A corollary, and it is not optional: **no section may be a bare dark rectangle.** Every section carries one of these — a photograph, an ivory ground, a full-bleed cinema band, or a `.panel` with the gold emblem watermarked behind it and vertical `.ribs` hairlines. If a section has none of the four, it is not finished.
+Every headline is a serif line with **one italic ochre phrase** inside it:
+*What happens **in the chair***, *Find the **chair***, *141 reviews. **Not one
+below five.*** Once per section, and the only decoration the headline gets.
+
+### Dark is a guest
+
+Exactly two dark areas per page: the hero, which is a photograph and so has to
+be, and one `.ink` section — the reviews. Everything else is paper. A third dark
+block means the page has drifted back to v1.
 
 ### Photography is a constraint, so design around it
 
-The studio's public images are uneven: two interior frames at 2560×1440, one portrait at 3024×4032, and the rest at 360×640 from video covers. Use the big three for the moments that fill the screen — hero, zoom-through portal, cinema bands — and keep the small ones in slots no wider than ~380px, where they are still sharp. Never scale a 360px source across a hero. Landscape frames are flagged `wide: true` in `data.js` so the vertical rail skips them rather than cropping them to a sliver.
+The studio's public images are uneven: two interiors at 2560×1440, one portrait
+at 3024×4032, the rest at 360×640 from video covers. The big three carry the
+hero. The small ones live in cards no wider than ~380px, where they stay sharp.
+Never stretch a 360px source across a hero. Landscape frames are flagged
+`wide: true` in `data.js`.
 
 ### Type
 
-- **Cinzel 700** — the wordmark and the 404 numeral only. Letterspacing `.28em`. This is the engraved-serif voice of the logo.
-- **Playfair Display** — every headline, every price, every pull quote. Italic for the second line of a split headline, which is where the gold goes.
-- **Inter 300–600** — body, UI, eyebrows, buttons.
+- **Playfair Display 600** — every headline, price and pull quote.
+  Letter-spacing `-.022em`, line-height `1.02`. Italic carries the ochre phrase.
+- **Inter** — body, UI, eyebrows, buttons, labels.
 
-Eyebrow labels: `.72rem`, `.34em` letterspacing, uppercase, gold, preceded by a 1px rule that fades in from transparent. Display headline clamps to `clamp(3.1rem, 10.5vw, 10.5rem)` at `line-height:.92`.
+Two families, no third. Cinzel went out with v2: another display face was one
+flourish too many.
 
-### Composition
+### Length
 
-Split headlines into two lines where the second line is italic gold — it is the signature move and it should appear on every page, exactly once.
+The homepage is **seven sections and about seven viewports**. v2 ran to twenty
+and the owner said so. Hero · ribbon · menu · why · reviews · visit · close.
+If a section is not one of those, it belongs on an inner page.
 
-Photography is treated, never raw: grayscale 30–45%, brightness down, and it returns to full colour on hover. Hero images sit under a two-layer veil (a radial from the bottom plus a vertical gradient) so white text always clears 7:1 contrast, and an SVG fractal-noise grain at 26% opacity in `overlay` blend stops the black from looking like flat CSS.
-
-Sections alternate `--ink-900` and `--ink-850` with a 1px hairline between them. Radius is 2px — this brand does not have rounded corners. Pills and avatars are the only exceptions.
-
----
 
 ## 5. MOTION
 
-The brief asked for endless scroll animation. The discipline is that it must never feel like a demo: every motion is slow, heavy and expensive-looking, in the `cubic-bezier(.16,1,.3,1)` family, 0.9–1.3s, and nothing bounces.
+v2 shipped a zoom-through portal, a pinned horizontal rail and word-by-word
+illumination. The owner removed the portal on sight and the reference sites they
+chose use none of it. **Restraint is the brief now.**
 
-Build all of this:
+What stays:
 
-1. **Preloader** — wordmark, a 1px gold progress rule, a percentage counter. Resolves on `load` or on its own timer, whichever first. It must never be able to trap a visitor.
-2. **Hero entrance** — background image settles from `scale(1.18)` to `scale(1.04)` over 2.4s; headline lines rise out of `overflow:hidden` masks at 110ms intervals; sub-copy, buttons and the stat row follow at 0.5 / 0.66 / 0.85s.
-3. **Reveal on scroll** — one `IntersectionObserver` driving `[data-reveal]` with variants `up · down · left · right · fade · scale · blur · mask · mask-r`. Unobserve after firing; never re-animate on scroll back.
-4. **Image mask reveal** — `clip-path: inset(0 0 100% 0)` opening over 1.3s while the image inside eases from `scale(1.26)` to `scale(1)`. Use it on every editorial image.
-5. **Word-by-word headline reveal** — `[data-split]` splits text into spans at runtime, each rising with a 45ms stagger.
-6. **Stagger containers** — `[data-stagger="0.09"]` cascades its direct children.
-7. **Parallax** — `[data-parallax="0.08"]` on band backgrounds, computed in a single rAF-throttled scroll handler, `translate3d` only.
-8. **Hero scroll-zoom** — the hero image keeps scaling and drifting as you scroll past it.
-9. **Counters** — the stat row and the 5.0 score count up once, cubic-eased, decimals preserved.
-10. **Scroll progress** — a 2px gold rule across the top, `transform: scaleX()`.
-11. **Header** — condenses from 76px to 64px past 40px of scroll, backdrop-blurs in, and hides on downward scroll past 420px.
-12. **Magnetic buttons** — `[data-magnetic]` leans toward the cursor at 0.22x / 0.3x.
-13. **Custom cursor** — a 9px gold dot that tracks exactly, plus a 36px ring lerping at 0.16 that swells to 62px over anything interactive. `mix-blend-mode: difference`. Pointer-coarse devices never see it.
-14. **Page transitions** — a black curtain wipes up on click, the next page wipes it away. Internal links only; `mailto:`, `tel:`, `#` and `target="_blank"` pass straight through.
-15. **Marquee** — a 46s infinite ribbon of services, paused on hover, with gold diamond separators, duplicated inline so the loop is seamless.
-16. **Drawer** — full-screen, `clip-path` wiping down over 0.8s, nav items rising on a 60ms stagger.
-17. **Button fill** — gold sweeps up from below on hover while the label flips to black.
-18. **Underline wipe** — nav and text links wipe a gold rule in from the left, out to the right.
-19. **Accordion** — `max-height` measured from `scrollHeight`; the plus rotates into a minus.
-20. **Lightbox** — fades in, image eases up from `scale(.94)`, arrow keys and Escape bound.
-21. **Footer wordmark** — an oversized UDOMO bleeding off the bottom edge in a fading gold gradient.
+1. **Reveal on scroll** — `data-r` fades an element up 22px; `data-rs` cascades
+   its children at 70ms. One IntersectionObserver, `threshold: 0`, unobserved
+   after firing, plus a timed sweep so a missed callback can never leave a hole.
+2. **Hero cross-fade** — three frames, 6s apart, 1.3s fade, a very slow scale
+   from 1.03 to 1.10. Dots mark the position.
+3. **Ribbon** — a 52s marquee of real review lines and service names, paused on
+   hover, duplicated inline so the loop is seamless.
+4. **Header** — transparent over the hero, solid paper with a hairline past 24px.
+5. **Hover** — cards lift 3px, buttons lift 2px, links widen their gap, team
+   portraits desaturate back toward colour. Nothing else moves.
 
-### The cinematic layer — `scroll.js`
+`prefers-reduced-motion: reduce` switches all of it off.
 
-The reveals above are the baseline. These are the moments people remember, and they are all **scrubbed**: tied to scroll position rather than triggered by it, so the guest is driving. One rAF loop runs every job; transforms only.
+One trap worth keeping: an element that starts at zero area — a clipped reveal —
+never satisfies a ratio threshold, so use `threshold: 0` and keep the sweep.
 
-22. **The zoom-through portal.** The showpiece, and the thing to build first. A 340vh-tall `.stage` with a `100svh` sticky pin. In the middle, a photograph in an arched frame on ivory. As you scroll, the frame scales from 1 to `max(vw/pw, vh/ph) × 2.6` on an **ease-in** curve, so it accelerates into your face rather than drifting; the arch flattens to square over the first 42%; the gold ring fades by 26%; ink floods in from 55% to 90%; and the headline you land on fades up from 72%. The effect is that you fall into the picture and come out the other side inside the next section. It needs a genuinely large source image — this is what the 3024×4032 frame is for.
-23. **Pinned chapters.** A sticky image column beside a scrolling text column; the nearest step to the viewport's 52% line lights up and crossfades its image.
-24. **Horizontal pinned rail.** The page scrolls down, the gallery travels sideways. Height is set in JS to `trackWidth − vw + vh` so the maths is exact at any viewport. Cards are 72vh tall so they own the pinned screen — a short card leaves exactly the empty black band this brief forbids.
-25. **Word-by-word illumination.** `data-lit` splits a line into words that turn from 18% opacity to full as they cross 68% of the viewport. Use once per page, on the sentence that matters most.
-26. **Cinema parallax.** Full-bleed band images drift ±54px against the scroll.
-27. **Generic scrub.** `data-scrub="translateY:60,-60"` for anything else.
-
-**`prefers-reduced-motion: reduce` must switch all of it off** — one media query forcing every animation and transition to 0.01ms and every hidden element visible, plus unpinning every stage and rail so the content simply stacks. Test it. A site that ignores this is broken, not stylish.
-
-### One trap worth writing down
-
-The mask reveals start at `clip-path: inset(0 0 100% 0)`, which gives the element **zero area**. An `IntersectionObserver` with a ratio threshold will then never fire for them, and the image stays invisible forever. Use `threshold: 0`, and keep a timed sweep that reveals anything sitting in the viewport that the observer did not report. A missed callback must never be able to leave a hole in the page.
 
 ---
 
@@ -315,7 +311,7 @@ curl -sSI https://www.fresha.com/a/<slug> | grep -i content-security-policy
 
 | File | Contains |
 |---|---|
-| `index.html` | Hero · marquee · the name/meaning · why-us grid · popular services · team · gallery · academy teaser · reviews · hours and map · CTA band |
+| `index.html` | Hero · ribbon · menu · why · reviews · visit · close — seven sections, no more |
 | `services.html` | Full price list by category · what's included · price FAQ |
 | `team.html` | Three barber cards · the master · reviews · chair-rental invitation |
 | `gallery.html` | Filterable masonry · lightbox · Instagram CTA |

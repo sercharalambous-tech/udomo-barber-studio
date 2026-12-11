@@ -34,12 +34,12 @@
   function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
   function mark(id, bad) {
     var e = document.getElementById(id);
-    if (e) e.closest(".field").classList.toggle("has-err", bad);
+    if (e) e.classList.toggle("bad", bad);
     return !bad;
   }
   ["ct-name", "ct-phone", "ct-email", "ct-message"].forEach(function (id) {
     var e = document.getElementById(id);
-    if (e) e.addEventListener("input", function () { e.closest(".field").classList.remove("has-err"); });
+    if (e) e.addEventListener("input", function () { e.classList.remove("bad"); });
   });
 
   function body() {
