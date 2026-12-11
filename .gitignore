@@ -1,0 +1,11 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+
+# nothing is built from dependencies — there are none
+node_modules/

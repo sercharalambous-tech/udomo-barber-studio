@@ -1,0 +1,14 @@
+{
+  "name": "UDOMO Barber Studio & Barber Academy",
+  "short_name": "UDOMO",
+  "description": "Barber studio in Paphos, Cyprus. Hellados Avenue 75, Shop 2. Book online.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "lang": "en",
+  "icons": [
+    { "src": "assets/img/logo.jpg", "sizes": "150x150", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

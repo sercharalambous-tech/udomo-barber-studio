@@ -1,0 +1,232 @@
+/* ============================================================
+   UDOMO — v2 "EDITORIAL LUXE"
+   Layers on top of style.css. Breaks the wall of black with
+   ivory editorial grounds, full-bleed cinema and scroll-scrubbed
+   stages. Loaded after style.css, so it wins where they overlap.
+   ============================================================ */
+
+/* ---------- ZOOM-THROUGH STAGE ----------
+   A pinned act: a framed photograph grows until you pass through
+   it and land inside the next section. Driven by scrub() in main.js. */
+.stage{position:relative;height:340vh}
+.stage__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;
+  background:var(--bone)}
+.stage__pin::before{content:"";position:absolute;inset:0;background-image:var(--paper);
+  opacity:.5;mix-blend-mode:multiply;pointer-events:none;z-index:1}
+.stage__veil{position:absolute;inset:0;background:var(--ink-900);opacity:0;z-index:3;pointer-events:none}
+.portal{
+  position:relative;z-index:2;
+  width:min(34vw,420px);aspect-ratio:3/4;
+  overflow:hidden;border-radius:280px 280px 6px 6px;
+  will-change:transform,border-radius;
+  box-shadow:0 60px 120px -40px rgba(20,17,13,.55);
+}
+.portal img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.portal__ring{position:absolute;inset:-14px;border:1px solid var(--gold-400);
+  border-radius:300px 300px 10px 10px;z-index:4;pointer-events:none;will-change:opacity}
+.stage__cap{position:absolute;z-index:5;text-align:center;pointer-events:none;
+  bottom:clamp(2rem,7vh,5rem);left:50%;transform:translateX(-50%);width:min(92vw,680px);
+  color:var(--ink-lt)}
+.stage__cap .eyebrow{justify-content:center;color:var(--gold-deep)}
+.stage__cap .eyebrow::before{background:linear-gradient(90deg,transparent,var(--gold-deep))}
+.stage__cap .eyebrow::after{content:"";width:clamp(22px,4vw,54px);height:1px;flex:none;
+  background:linear-gradient(90deg,var(--gold-deep),transparent)}
+.stage__out{position:absolute;inset:0;z-index:6;display:grid;place-items:center;
+  text-align:center;opacity:0;pointer-events:none;padding-inline:var(--gut)}
+.stage__out .h-display{text-shadow:0 10px 60px rgba(0,0,0,.65)}
+
+/* ---------- PINNED CHAPTER (sticky media, scrolling text) ---------- */
+.chap{position:relative;display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,6vw,6rem);align-items:start}
+.chap__media{position:sticky;top:calc(var(--header-h) + 4vh);height:min(76vh,760px);
+  overflow:hidden;background:var(--ink-800)}
+.chap__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transform:scale(1.08);
+  transition:opacity .9s var(--ease),transform 1.8s var(--ease-out)}
+.chap__media img.is-on{opacity:1;transform:scale(1)}
+.chap__media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.chap__steps{display:flex;flex-direction:column;gap:clamp(4rem,13vh,10rem);padding-block:14vh}
+.chap__step{opacity:.26;transition:opacity .7s var(--ease)}
+.chap__step.is-on{opacity:1}
+.chap__step .n{font-family:var(--f-display);font-size:.92rem;color:var(--gold-300);
+  letter-spacing:.2em;display:block;margin-bottom:1rem}
+.lite .chap__step .n{color:var(--gold-deep)}
+
+/* ---------- HORIZONTAL PINNED RAIL ---------- */
+.rail{position:relative}
+.rail__pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.rail__track{display:flex;gap:clamp(1rem,2.4vw,2.2rem);padding-inline:var(--gut);will-change:transform}
+.rail__card{position:relative;flex:none;width:clamp(230px,26vw,380px);aspect-ratio:3/4;
+  overflow:hidden;background:var(--ink-800)}
+.rail__card img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.92);
+  transition:filter .7s var(--ease),transform 1.3s var(--ease-out)}
+.rail__card:hover img{filter:none;transform:scale(1.05)}
+.rail__card figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.2rem;
+  background:linear-gradient(180deg,transparent,rgba(5,5,7,.9));
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-200)}
+.rail__lead{flex:none;width:clamp(260px,30vw,460px);padding-right:clamp(1rem,3vw,3rem);
+  display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+.rail__hint{position:absolute;bottom:clamp(1.5rem,5vh,3rem);left:50%;transform:translateX(-50%);
+  font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mist-500);
+  display:flex;align-items:center;gap:.8rem;z-index:3}
+.rail__hint i{display:block;width:46px;height:1px;background:var(--line-strong);
+  position:relative;overflow:hidden}
+.rail__hint i::after{content:"";position:absolute;inset:0;background:var(--gold-300);
+  animation:railcue 2.2s var(--ease-in-out) infinite}
+@keyframes railcue{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* ---------- EDITORIAL FIGURES ---------- */
+.fig{position:relative;overflow:hidden;background:var(--ink-800)}
+.fig img{width:100%;height:100%;object-fit:cover;display:block}
+.fig--tall{aspect-ratio:3/4}
+.fig--wide{aspect-ratio:16/10}
+.fig--sq{aspect-ratio:1}
+.fig__num{position:absolute;top:1rem;left:1.1rem;z-index:2;font-family:var(--f-display);
+  font-size:.92rem;color:var(--gold-200);letter-spacing:.18em;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.fig__cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.2rem;
+  background:linear-gradient(180deg,transparent,rgba(5,5,7,.88));
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-200)}
+
+/* full-bleed cinema band */
+.cinema{position:relative;height:clamp(58vh,76vh,880px);overflow:hidden}
+.cinema > img{position:absolute;inset:-14% 0;width:100%;height:128%;object-fit:cover;will-change:transform}
+.cinema::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(5,5,7,.58),rgba(5,5,7,.2) 45%,rgba(5,5,7,.8))}
+.cinema__in{position:absolute;inset:0;z-index:2;display:grid;place-items:center;
+  text-align:center;padding-inline:var(--gut)}
+
+/* ---------- TYPE PANELS (sections that carry no photograph) ---------- */
+.panel{position:relative;overflow:hidden}
+.panel__mark{position:absolute;right:-7%;top:50%;transform:translateY(-50%);
+  width:min(48vw,560px);opacity:.055;pointer-events:none;z-index:0}
+.lite .panel__mark{opacity:.08}
+.panel > .wrap{position:relative;z-index:1}
+.ribs{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 11.11%)}
+.lite .ribs{background-image:repeating-linear-gradient(90deg,rgba(20,17,13,.06) 0 1px,transparent 1px 11.11%)}
+
+/* ---------- SCROLL-LIT TYPE ---------- */
+.lit .w{display:inline-block;color:rgba(242,239,232,.18);
+  transition:color .5s var(--ease)}
+.lit .w.on{color:var(--bone-100)}
+.lite .lit .w{color:rgba(20,17,13,.18)}
+.lite .lit .w.on{color:var(--ink-lt)}
+
+/* ---------- NUMBERED EDITORIAL LIST ---------- */
+.enum{display:grid;gap:0}
+.enum__i{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,3vw,3rem);
+  padding-block:clamp(1.6rem,3.4vw,2.6rem);border-top:1px solid var(--line);align-items:start}
+.enum__i:last-child{border-bottom:1px solid var(--line)}
+.lite .enum__i{border-color:rgba(20,17,13,.13)}
+.enum__n{font-family:var(--f-display);font-size:clamp(1.1rem,1.6vw,1.4rem);
+  color:var(--gold-300);line-height:1;padding-top:.4rem}
+.lite .enum__n{color:var(--gold-deep)}
+.enum__b h4{font-family:var(--f-display);font-weight:400;
+  font-size:clamp(1.3rem,2.2vw,1.9rem);margin-bottom:.55rem;line-height:1.2}
+.enum__b p{font-size:.92rem;line-height:1.75;max-width:62ch;color:var(--mist-400)}
+.lite .enum__b p{color:var(--ink-lt-2)}
+
+/* ---------- LIGHT-GROUND TEAM CARD ---------- */
+.lite .team-card{background:var(--bone-soft);border-color:rgba(20,17,13,.14)}
+.lite .team-card:hover{border-color:var(--gold-deep)}
+.lite .team-card__ph::after{background:linear-gradient(180deg,transparent 55%,rgba(20,17,13,.14))}
+.lite .team-card__name{color:var(--ink-lt)}
+.lite .team-card__role{color:var(--gold-deep)}
+.lite .team-card__bio{color:var(--ink-lt-2)}
+.lite .team-card__foot{border-top-color:rgba(20,17,13,.13)}
+.lite .team-card__tag{border-color:var(--gold-deep);color:var(--gold-deep);background:rgba(246,243,236,.82)}
+.lite .stars{color:var(--gold-deep)}
+
+/* ---------- LIGHT-GROUND REVIEW ---------- */
+.lite .rev{background:var(--bone-soft);border-color:rgba(20,17,13,.13)}
+.lite .rev:hover{border-color:var(--gold-deep)}
+.lite .rev__q{color:rgba(138,100,32,.1)}
+.lite .rev__txt{color:var(--ink-lt)}
+.lite .rev__by{border-top-color:rgba(20,17,13,.13)}
+.lite .rev__av{background:var(--sand);border-color:rgba(20,17,13,.16);color:var(--gold-deep)}
+.lite .rev__m{color:var(--ink-lt-3)}
+.lite .score{border-color:var(--gold-deep);background:rgba(138,100,32,.05)}
+.lite .score__n{background:var(--gold-grad-dark);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lite .map{border-color:rgba(20,17,13,.15)}
+.lite .map iframe{filter:grayscale(1) contrast(.95)}
+.lite .feat{background:var(--bone-soft);border-color:rgba(20,17,13,.13)}
+.lite .feat:hover{border-color:rgba(20,17,13,.26)}
+.lite .feat__ico{border-color:var(--gold-deep);color:var(--gold-deep)}
+.lite .feat p{color:var(--ink-lt-2)}
+.lite .tab{border-color:rgba(20,17,13,.2);color:var(--ink-lt-2)}
+.lite .tab:hover{border-color:var(--gold-deep);color:var(--ink-lt)}
+.lite .tab.is-on{background:var(--ink-lt);color:var(--bone);border-color:transparent}
+.lite .gal__fig{background:var(--sand)}
+.lite .gal__fig:hover::after{border-color:var(--gold-deep)}
+
+/* ---------- HERO REFINEMENTS ---------- */
+.hero__bg img{filter:grayscale(.18) contrast(1.06) brightness(.56)}
+.hero__veil{background:
+  radial-gradient(120% 80% at 50% 110%,rgba(5,5,7,.97) 6%,rgba(5,5,7,0) 60%),
+  linear-gradient(180deg,rgba(5,5,7,.82) 0%,rgba(5,5,7,.26) 30%,rgba(5,5,7,.46) 66%,rgba(5,5,7,.98) 100%)}
+.hero__rule{position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);z-index:4;opacity:.7}
+
+/* ---------- SECTION OPENER ---------- */
+.opener{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,3vw,2.5rem);
+  align-items:baseline;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.opener__n{font-family:var(--f-display);font-size:clamp(.9rem,1.2vw,1.05rem);
+  color:var(--gold-300);letter-spacing:.22em;white-space:nowrap}
+.lite .opener__n{color:var(--gold-deep)}
+
+@media (max-width:1024px){
+  .chap{grid-template-columns:1fr;gap:2rem}
+  .chap__media{position:relative;top:0;height:60vh}
+  .chap__steps{gap:3rem;padding-block:2.5rem}
+  .chap__step{opacity:1}
+  .stage{height:250vh}
+  .portal{width:min(62vw,330px)}
+}
+@media (max-width:620px){
+  .enum__i{grid-template-columns:1fr;gap:.45rem}
+  .rail__lead{width:80vw}
+  .opener{grid-template-columns:1fr;gap:.6rem}
+  .panel__mark{width:92vw;right:-28%;opacity:.045}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .stage{height:auto}
+  .stage__pin{position:relative;height:auto;padding-block:clamp(3rem,8vw,6rem)}
+  .portal{width:min(70vw,420px);transform:none!important;border-radius:6px!important}
+  .stage__out{position:relative;opacity:1!important;inset:auto;padding-top:2rem}
+  .stage__veil{display:none}
+  .rail__pin{position:relative;height:auto;overflow-x:auto}
+  .rail__track{transform:none!important}
+  .chap__media{position:relative}
+  .chap__media img{opacity:1;transform:none}
+  .chap__media img + img{display:none}
+  .lit .w{color:inherit!important}
+}
+
+/* team source photos are 500x500 — show them square so nothing is upscaled */
+.team-card__ph{aspect-ratio:1}
+
+/* ============ visual-QA fixes ============ */
+
+/* 1. the rail left big empty black bands above and below the cards.
+      Make the cards own the pinned viewport instead. */
+.rail__card{height:min(72vh,760px);width:clamp(210px,23vw,330px);aspect-ratio:auto}
+.rail__lead{height:min(72vh,760px);justify-content:center}
+.rail__pin{align-items:center}
+
+/* 2. the motto was fighting the photograph behind it */
+.cinema::after{background:
+  radial-gradient(76% 58% at 50% 50%,rgba(5,5,7,.82),rgba(5,5,7,.42) 62%,rgba(5,5,7,.2)),
+  linear-gradient(180deg,rgba(5,5,7,.6),rgba(5,5,7,.25) 42%,rgba(5,5,7,.84))}
+
+/* 3. the home price list was squeezed into too narrow a column */
+.svc-split{grid-template-columns:minmax(0,.76fr) minmax(0,1.72fr)!important}
+
+/* 4. the team photographs are small, soft phone shots. Treat them as
+      deliberate monochrome portraits rather than pretending otherwise. */
+.team-card__ph img{filter:grayscale(1) contrast(1.22) brightness(.86) saturate(0)}
+.team-card:hover .team-card__ph img{filter:grayscale(.85) contrast(1.14) brightness(.95)}
+.team-card__ph::before{content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(78% 68% at 50% 36%,transparent,rgba(5,5,7,.5));pointer-events:none}
+.lite .team-card__ph::before{background:radial-gradient(78% 68% at 50% 36%,transparent,rgba(20,17,13,.42))}
